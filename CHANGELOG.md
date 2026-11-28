@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Fetch pre-commit hook repositories over HTTPS instead of SSH, so hooks
+  install without a GitHub SSH key (for example, in Codespaces or CI)
 - Upgrade terraform to 1.17.2
 - Upgrade terragrunt to 1.2.3
 - Replace tfenv and tgenv with [mise](https://mise.jdx.dev/) for managing terraform
