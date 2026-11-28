@@ -21,6 +21,14 @@ MODULE_DIRS := $(shell find modules -name '*.tf' -not -path '*/.terraform/*' \
 	-exec dirname {} \; | sort -u \
 )
 
+# Provider cache shared with terragrunt, which points OpenTofu at
+# <user cache dir>/terragrunt/providers. Reused by tofu commands run directly.
+ifeq ($(shell uname),Darwin)
+PROVIDER_CACHE_DIR ?= $(HOME)/Library/Caches/terragrunt/providers
+else
+PROVIDER_CACHE_DIR ?= $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/terragrunt/providers
+endif
+
 VENV := .venv
 PYTEST := $(VENV)/bin/pytest
 
@@ -139,13 +147,15 @@ init-all:
 .PHONY: test
 test: test-modules test-config
 
-# Unit tests for terraform modules (terraform test). No AWS credentials needed.
+# Unit tests for modules (tofu test). No AWS credentials needed.
 .PHONY: test-modules
 test-modules:
-	@set -e; for d in ${MODULE_DIRS}; do \
+	@set -e; mkdir -p $(PROVIDER_CACHE_DIR); \
+	export TF_PLUGIN_CACHE_DIR=$(PROVIDER_CACHE_DIR); \
+	for d in ${MODULE_DIRS}; do \
 		echo "=== $$d"; \
-		terraform -chdir=$$d init -backend=false -input=false >/dev/null; \
-		terraform -chdir=$$d test; \
+		tofu -chdir=$$d init -backend=false -input=false >/dev/null; \
+		tofu -chdir=$$d test; \
 		rm -f $$d/.terraform.lock.hcl; \
 	done
 

@@ -17,7 +17,7 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "hashicorp.terraform"
+        "opentofu.vscode-opentofu"
       ]
     }
   }

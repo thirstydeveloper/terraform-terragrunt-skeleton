@@ -1,5 +1,5 @@
 [tools]
-terraform = "1.17.2"
+opentofu = "1.13.10"
 terragrunt = "1.2.3"
 pre-commit = "4.7.0"
 python = "3.14.10"
