@@ -25,15 +25,17 @@ If you prefer to work from a very basic version of this skeleton that instead
 uses the local filesystem backend, use branch
 [release/1.1](https://github.com/thirstydeveloper/terraform-terragrunt-skeleton/tree/release/1.1).
 
-This project uses:
+This project uses [mise](https://mise.jdx.dev/) to manage the versions of
+the tools it needs, pinned in `mise.toml`:
 
-* [mise](https://mise.jdx.dev/) for managing terraform and terragrunt versions
+* terraform and terragrunt
 * [pre-commit](https://pre-commit.com/) for running syntax, semantic, and style checks on `git commit`
+* python, for the pytest suite in `tests/`
+* the AWS CLI and jq, used by the `Makefile`
 
-After installing those tools run `mise install` from the clone of this
-repository to install the versions of terraform and terragrunt pinned in
-`mise.toml`. Then, run
-`pre-commit install` to install the pre-commit hooks.
+After installing mise, run `mise install` from the clone of this repository
+to install the pinned tools. Then, run `pre-commit install` to install the
+pre-commit hooks.
 
 ## Initialization
 

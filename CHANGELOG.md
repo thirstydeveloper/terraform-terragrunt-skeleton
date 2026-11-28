@@ -32,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replace tfenv and tgenv with [mise](https://mise.jdx.dev/) for managing terraform
   and terragrunt versions. Versions are pinned in `mise.toml`, replacing
   `.terraform-version` and `.terragrunt-version`. Run `mise install` to install them.
+- Pin pre-commit (4.7.0), python (3.14.10), jq (1.8.2), and the AWS CLI (2.42.4)
+  in `mise.toml` so `mise install` provides every tool the repo needs. Python
+  stays on 3.14 because cfn-lint does not yet support 3.15. Delete `.venv` to
+  rebuild the test environment on the pinned python.
 - Adopt official [terragrunt terminology](https://docs.terragrunt.com/getting-started/terminology/):
   - Rename `deployments/` to `live/`. Each directory under it containing a
     `terragrunt.hcl` file is a terragrunt [unit](https://docs.terragrunt.com/features/units/).
