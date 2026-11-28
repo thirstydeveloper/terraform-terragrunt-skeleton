@@ -1,7 +1,8 @@
 # terraform-terragrunt-skeleton [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
 
 This repository implements a skeleton repository for teams to use when first
-getting started with [terraform](https://www.terraform.io/). It uses
+getting started with [OpenTofu](https://opentofu.org/), the open source fork of
+terraform. It uses
 [terragrunt](https://terragrunt.gruntwork.io/) as a workflow tool.
 
 For a step-by-step guide for how this repo was built, the why behind it, and
@@ -19,7 +20,7 @@ You will need:
     1. An [IAM user tag](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags_users.html)
        of `Terraformer` set to `Admin`
 1. Credentials for the above IAM user configured in the terminal used for running
-   `terraform` and `terragrunt` commands
+   `tofu` and `terragrunt` commands
 
 If you prefer to work from a very basic version of this skeleton that instead
 uses the local filesystem backend, use branch
@@ -28,7 +29,7 @@ uses the local filesystem backend, use branch
 This project uses [mise](https://mise.jdx.dev/) to manage the versions of
 the tools it needs, pinned in `mise.toml`:
 
-* terraform and terragrunt
+* OpenTofu and terragrunt
 * [pre-commit](https://pre-commit.com/) for running syntax, semantic, and style checks on `git commit`
 * python, for the pytest suite in `tests/`
 * the AWS CLI and jq, used by the `Makefile`
@@ -51,7 +52,7 @@ at https://github.com/settings/codespaces and give this repository access to the
 * `AWS_ACCESS_KEY_ID`
 * `AWS_SECRET_ACCESS_KEY`
 
-Codespaces exposes them as environment variables, which terraform, terragrunt
+Codespaces exposes them as environment variables, which OpenTofu, terragrunt
 and the AWS CLI use directly. The codespace also defines the `tf-admin-account`
 profile, which reads the same secrets through a
 [`credential_process`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html),
@@ -86,16 +87,25 @@ Any directory above a set of units is an
 from the repository root, `live/`, or any directory underneath it to
 operate on every unit in that stack. For instance:
 
-* Run `terragrunt run --all plan` from the repository root to generate terraform
-  plans for all units.
+* Run `terragrunt run --all plan` from the repository root to generate plans
+  for all units.
 * Run `terragrunt run --all plan` from `live/app/dev` to generate plans
   for all `app/dev` units.
+
+### Provider cache
+
+Terragrunt points OpenTofu at a shared provider cache in your user cache
+directory (`~/Library/Caches/terragrunt/providers` on macOS,
+`~/.cache/terragrunt/providers` on Linux), so each provider version is
+downloaded once and units link to it rather than keeping their own copy.
+`make test-modules` reuses the same cache. To reclaim space from old provider
+versions, delete that directory; it is repopulated on the next `init`.
 
 ## Testing
 
 Run `make test` to run all tests, or run each layer on its own:
 
-* `make test-modules` runs [`terraform test`](https://developer.hashicorp.com/terraform/language/tests)
+* `make test-modules` runs [`tofu test`](https://opentofu.org/docs/cli/commands/test/)
   for every module under `modules/`. Test files live in each
   module's `tests/` directory. The AWS provider is mocked, so no credentials
   are needed.

@@ -37,11 +37,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** Replace terraform (0.13.5) with [OpenTofu](https://opentofu.org/)
+  1.13.10, pinned in `mise.toml`. Terragrunt runs `tofu` by default, and
+  `make test-modules` now runs `tofu test`. Unit lock files now reference
+  `registry.opentofu.org` providers. OpenTofu reads existing terraform state;
+  run `terragrunt run --all plan` before applying and expect no changes. See
+  the [OpenTofu migration guide](https://opentofu.org/docs/intro/migration/).
+  The dev container installs the OpenTofu VS Code extension in place of the
+  HashiCorp Terraform one.
+- Share one provider cache across units and module tests. Terragrunt enables
+  OpenTofu's provider cache automatically, so units link to a single copy of
+  each provider in the user cache directory instead of keeping their own
+  (about 650 MB per copy of the AWS provider). `make test-modules` uses the
+  same cache.
 - Fetch pre-commit hook repositories over HTTPS instead of SSH, so hooks
   install without a GitHub SSH key (for example, in Codespaces or CI)
-- Upgrade terraform to 1.17.2
-- Upgrade terragrunt to 1.2.3
-- Replace tfenv and tgenv with [mise](https://mise.jdx.dev/) for managing terraform
+- Upgrade terragrunt from 0.26.4 to 1.2.3
+- Replace tfenv and tgenv with [mise](https://mise.jdx.dev/) for managing OpenTofu
   and terragrunt versions. Versions are pinned in `mise.toml`, replacing
   `.terraform-version` and `.terragrunt-version`. Run `mise install` to install them.
 - Pin pre-commit (4.7.0), python (3.14.10), jq (1.8.2), and the AWS CLI (2.42.4)
