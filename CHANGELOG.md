@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- [GitHub Codespaces](https://docs.github.com/en/codespaces) support through a
+  dev container configuration in `.devcontainer/`. It installs mise, the pinned
+  tools, and the pre-commit hooks. AWS credentials come from the
+  `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` Codespaces secrets, which also
+  back the `tf-admin-account` profile.
 - Customer managed KMS key (`alias/terraform-state-audit`) for encrypting
   CloudTrail logs of state bucket access. Decryption is granted through IAM.
   Run `make init-admin` to apply.

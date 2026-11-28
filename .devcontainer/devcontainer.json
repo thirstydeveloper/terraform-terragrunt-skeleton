@@ -1,0 +1,24 @@
+{
+  "name": "terraform-terragrunt-skeleton",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "containerEnv": {
+    "AWS_REGION": "us-east-1",
+    "AWS_DEFAULT_REGION": "us-east-1"
+  },
+  "secrets": {
+    "AWS_ACCESS_KEY_ID": {
+      "description": "Access key ID for the IAM user tagged Terraformer=Admin"
+    },
+    "AWS_SECRET_ACCESS_KEY": {
+      "description": "Secret access key for the IAM user tagged Terraformer=Admin"
+    }
+  },
+  "postCreateCommand": ".devcontainer/post-create.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hashicorp.terraform"
+      ]
+    }
+  }
+}

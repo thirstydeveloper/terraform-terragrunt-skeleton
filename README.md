@@ -37,6 +37,27 @@ After installing mise, run `mise install` from the clone of this repository
 to install the pinned tools. Then, run `pre-commit install` to install the
 pre-commit hooks.
 
+### GitHub Codespaces
+
+The repository includes a [dev container](https://containers.dev/) configuration
+in `.devcontainer/`, so it can be used from
+[GitHub Codespaces](https://docs.github.com/en/codespaces). When a codespace
+is created, it installs mise, the pinned tools, and the pre-commit hooks.
+
+To give the codespace AWS credentials, create two
+[Codespaces secrets](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces)
+at https://github.com/settings/codespaces and give this repository access to them:
+
+* `AWS_ACCESS_KEY_ID`
+* `AWS_SECRET_ACCESS_KEY`
+
+Codespaces exposes them as environment variables, which terraform, terragrunt
+and the AWS CLI use directly. The codespace also defines the `tf-admin-account`
+profile, which reads the same secrets through a
+[`credential_process`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html),
+so you don't need to create that profile yourself. Secrets are read when a
+codespace starts, so restart running codespaces after changing them.
+
 ## Initialization
 
 1. Create an [AWS credentials profile](https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/guide_credentials_profiles.html)
