@@ -160,6 +160,34 @@ $(PYTEST): tests/requirements.txt
 	$(VENV)/bin/pip install -q -r tests/requirements.txt
 	@touch $(PYTEST)
 
+# Run the Codespaces dev container locally with Docker. The dev container CLI
+# needs node, which mise provides for these targets only.
+DEVCONTAINER := mise exec node@24.22.3 npm:@devcontainers/cli@0.91.0 -- devcontainer
+DEVCONTAINER_ID = $(shell docker ps -q --filter label=devcontainer.local_folder=$(CURDIR))
+# Local profile whose credentials stand in for the Codespaces secrets
+DEVCONTAINER_AWS_PROFILE ?= tf-admin-account
+
+.PHONY: devcontainer-up
+devcontainer-up:
+	$(DEVCONTAINER) up --workspace-folder $(CURDIR)
+
+.PHONY: devcontainer-rebuild
+devcontainer-rebuild:
+	$(DEVCONTAINER) up --workspace-folder $(CURDIR) --remove-existing-container
+
+# Credentials are passed by name (-e VAR) so they don't appear in ps output
+.PHONY: devcontainer-shell
+devcontainer-shell:
+	@test -n "$(DEVCONTAINER_ID)" || { echo "No dev container running; run make devcontainer-up" >&2; exit 1; }
+	@eval "$$(aws configure export-credentials --profile $(DEVCONTAINER_AWS_PROFILE) --format env)" \
+		&& docker exec -it -u vscode -w /workspaces/$(notdir $(CURDIR)) \
+			-e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN \
+			$(DEVCONTAINER_ID) zsh -l
+
+.PHONY: devcontainer-down
+devcontainer-down:
+	@test -z "$(DEVCONTAINER_ID)" || docker rm -f $(DEVCONTAINER_ID)
+
 .PHONY: clean
 clean:
 	rm import-terragrunt-changeset.json

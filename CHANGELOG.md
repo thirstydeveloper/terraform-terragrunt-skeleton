@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tools, and the pre-commit hooks. AWS credentials come from the
   `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` Codespaces secrets, which also
   back the `tf-admin-account` profile.
+- `make devcontainer-up`, `devcontainer-rebuild`, `devcontainer-shell` and
+  `devcontainer-down` to run the dev container locally with Docker. The shell
+  receives the credentials of a local AWS profile (`tf-admin-account` by
+  default, set with `DEVCONTAINER_AWS_PROFILE`) in place of the Codespaces
+  secrets, including session tokens.
 - Customer managed KMS key (`alias/terraform-state-audit`) for encrypting
   CloudTrail logs of state bucket access. Decryption is granted through IAM.
   Run `make init-admin` to apply.

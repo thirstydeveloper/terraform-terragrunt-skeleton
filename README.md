@@ -58,6 +58,15 @@ profile, which reads the same secrets through a
 so you don't need to create that profile yourself. Secrets are read when a
 codespace starts, so restart running codespaces after changing them.
 
+To run the same dev container locally with Docker:
+
+* `make devcontainer-up` builds and starts it (`make devcontainer-rebuild`
+  recreates it after changes to `.devcontainer/`)
+* `make devcontainer-shell` opens a shell in it. It passes the credentials of
+  your local `tf-admin-account` profile in place of the Codespaces secrets;
+  override the profile with `DEVCONTAINER_AWS_PROFILE=<profile>`.
+* `make devcontainer-down` removes it
+
 ## Initialization
 
 1. Create an [AWS credentials profile](https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/guide_credentials_profiles.html)
